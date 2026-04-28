@@ -1,0 +1,145 @@
+# ============================================================
+# Investment OS - public repository ignore rules
+# ============================================================
+
+# ---- OS / editor ----
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.cache/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- devbox ----
+.devbox/
+
+# ---- Local environment / secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.token
+*.secret
+secrets.*
+local.*
+*.local
+
+# ---- Local databases / analysis artifacts ----
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+*.db
+*.parquet
+*.feather
+*.arrow
+*.pkl
+*.pickle
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Logs ----
+logs/
+*.log
+
+# ---- Personal financial data: never commit ----
+data/**
+!data/**/
+!data/**/.gitkeep
+
+portfolio/**
+!portfolio/**/
+!portfolio/**/.gitkeep
+!portfolio/README.md
+
+reports/**
+!reports/**/
+!reports/**/.gitkeep
+!reports/README.md
+
+# ---- Imported broker/account files ----
+*.ofx
+*.qif
+
+# CSV/Excel files are allowed only in templates/ and examples/ if intentionally sanitized.
+*.csv
+*.tsv
+*.xlsx
+*.xls
+!templates/*.csv
+!examples/**/*.csv
+
+# ---- Claude / Codex / MCP local state ----
+.claude/settings.local.json
+.claude/**/settings.local.json
+.claude/cache/
+.claude/logs/
+.claude/tmp/
+
+.codex/local.toml
+.codex/*.local.toml
+.codex/cache/
+.codex/logs/
+.codex/tmp/
+
+.mcp.json
+.mcp.local.json
+
+# ---- Generated reports / exports ----
+exports/
+out/
+tmp/
+temp/
+
+# ---- Personal policy documents (write locally, never commit) ----
+investment_policy.md
+investor_profile.md
+risk_limits.md
+asset_class_policy.md
+product_universe_policy.md
+rebalancing_policy.md
+sell_discipline.md
+tax_and_nisa_policy.md
+evidence_standard.md
+decision_log_policy.md
+config/*.md
+config/*.yaml
+config/*.yml
+config/*.json
+!config/pending/.gitkeep

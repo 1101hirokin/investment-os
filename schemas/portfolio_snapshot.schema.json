@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "portfolio_snapshot.schema.json",
+  "title": "Portfolio Snapshot",
+  "description": "Schema for a point-in-time portfolio snapshot used for analysis.",
+  "type": "object",
+  "required": ["snapshot_id", "as_of_date", "total_market_value_jpy", "holdings"],
+  "properties": {
+    "snapshot_id": {
+      "type": "string",
+      "description": "Unique identifier (e.g. 2026-04-28)"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the snapshot"
+    },
+    "total_market_value_jpy": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total portfolio market value in JPY"
+    },
+    "cash_jpy": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total cash holdings in JPY"
+    },
+    "asset_class_breakdown": {
+      "type": "object",
+      "description": "Market value and ratio per asset class",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["market_value_jpy", "ratio"],
+        "properties": {
+          "market_value_jpy": { "type": "number", "minimum": 0 },
+          "ratio": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "holdings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["account_id", "asset_class", "currency", "market_value_jpy"],
+        "properties": {
+          "account_id": { "type": "string" },
+          "account_type": { "type": "string" },
+          "asset_class": { "type": "string" },
+          "ticker_or_code": { "type": "string" },
+          "currency": { "type": "string" },
+          "quantity": { "type": "number" },
+          "book_value_jpy": { "type": "number", "minimum": 0 },
+          "market_value_jpy": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "nisa_usage": {
+      "type": "object",
+      "description": "NISA utilization summary",
+      "properties": {
+        "annual_limit_jpy": { "type": "number", "minimum": 0 },
+        "used_amount_jpy": { "type": "number", "minimum": 0 },
+        "remaining_amount_jpy": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "additionalProperties": false
+}

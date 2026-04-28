@@ -1,0 +1,24 @@
+name: Manual Validate
+
+on:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Project validation and tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install devbox
+        uses: jetify-com/devbox-install-action@v0.12.0
+        with:
+          enable-cache: true
+
+      - name: Validate project structure
+        run: devbox run validate
+
+      - name: Run tests
+        run: devbox run test

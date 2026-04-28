@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m venv .venv)",
+      "Bash(.venv/bin/pip install *)",
+      "Bash(python3 -m venv .venv)",
+      "Read(//usr/local/bin/**)",
+      "Read(//opt/homebrew/bin/**)",
+      "Read(//usr/bin/**)",
+      "Bash(/usr/bin/python3 --version)",
+      "Bash(command -v uv)",
+      "Bash(uv python *)",
+      "Bash(.venv/bin/python scripts/validate_project.py)",
+      "Bash(.venv/bin/pytest -v)",
+      "Bash(.venv/bin/pytest -v --tb=short)",
+      "Bash(devbox version *)",
+      "Bash(devbox search *)",
+      "Bash(devbox run *)"
+    ]
+  }
+}

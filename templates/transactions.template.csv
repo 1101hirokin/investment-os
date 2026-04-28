@@ -1,0 +1,1 @@
+transaction_id,account_id,trade_date,settlement_date,action,asset_class,product_name,ticker_or_code,currency,quantity,price,fee_jpy,tax_jpy,total_amount_jpy,notes

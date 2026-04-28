@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/main/.schema/devbox.schema.json",
+  "packages": [
+    "python@3.12",
+    "uv@latest"
+  ],
+  "shell": {
+    "init_hook": [
+      "[ -d .venv ] || uv venv --python python3.12 .venv --quiet",
+      "source .venv/bin/activate",
+      "uv pip install -e '.[dev]' --quiet"
+    ],
+    "scripts": {
+      "setup":    "rm -rf .venv && uv venv --python python3.12 .venv && source .venv/bin/activate && uv pip install -e '.[dev]'",
+      "validate": "source .venv/bin/activate && python scripts/validate_project.py",
+      "test":     "source .venv/bin/activate && pytest -v",
+      "check":    "source .venv/bin/activate && python scripts/validate_project.py && pytest -v"
+    }
+  }
+}
