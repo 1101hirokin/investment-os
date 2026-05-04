@@ -1,0 +1,43 @@
+micro_fund_policy:
+  enabled: true
+  require_human_approval: true
+  automated_trading_allowed: false
+
+  # ポートフォリオ全体に占めるマイクロファンド合計の上限比率（null = 上限なし）
+  max_total_micro_fund_weight: null
+
+  # 単一マイクロファンドの上限比率
+  max_single_micro_fund_weight: null
+
+  # マイクロファンド内の単一銘柄上限比率
+  max_single_stock_weight: null
+
+  # マイクロファンド内の組入銘柄数の下限・上限
+  min_holdings_per_micro_fund: null
+  max_holdings_per_micro_fund: null
+
+  # 流動性フィルター（null = 制限なし）
+  min_market_cap_jpy: null
+  min_average_daily_trading_value_jpy: null
+
+  # 禁止事項
+  leverage_allowed: false
+  short_selling_allowed: false
+  derivatives_allowed: false
+
+  # レビュー・リバランス頻度
+  review_frequency: monthly
+  rebalance_frequency: quarterly
+
+  # 必須チェック項目（すべて完了しなければ提案を承認しない）
+  required_checks:
+    - thesis                  # 投資仮説の定義
+    - business_quality        # 事業の質・競争優位性
+    - financials              # 財務健全性
+    - valuation               # バリュエーション妥当性
+    - liquidity               # 流動性確認
+    - concentration           # 集中リスク確認
+    - correlation             # 銘柄間・ポートフォリオ全体の相関
+    - downside_scenario       # 下落シナリオの定量評価
+    - counterargument         # 反対意見レビュー
+    - thesis_break_conditions # 投資仮説の破綻条件の明示

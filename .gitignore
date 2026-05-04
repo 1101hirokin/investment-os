@@ -132,6 +132,9 @@ investment_policy.md
 investor_profile.md
 risk_limits.md
 asset_class_policy.md
+micro_fund_policy.md
+single_stock_policy.md
+thesis_management_policy.md
 product_universe_policy.md
 rebalancing_policy.md
 sell_discipline.md
@@ -143,3 +146,7 @@ config/*.yaml
 config/*.yml
 config/*.json
 !config/pending/.gitkeep
+# Allow sanitized example/template configs (no personal data)
+!config/*.example.yaml
+!config/*.example.yml
+!config/*.example.json

@@ -22,8 +22,38 @@
     },
     "proposal_type": {
       "type": "string",
-      "enum": ["rebalance", "new_position", "sell", "hold_review", "watchlist_add", "watchlist_remove"],
+      "enum": [
+        "rebalance",
+        "new_position",
+        "sell",
+        "hold_review",
+        "watchlist_add",
+        "watchlist_remove",
+        "micro_fund_create",
+        "micro_fund_rebalance",
+        "micro_fund_reduce",
+        "micro_fund_liquidate",
+        "single_stock_watch",
+        "single_stock_add",
+        "single_stock_reduce",
+        "single_stock_sell"
+      ],
       "description": "Type of proposal"
+    },
+    "target_type": {
+      "type": "string",
+      "enum": [
+        "fund",
+        "etf",
+        "bond",
+        "cash",
+        "other",
+        "single_product",
+        "single_stock",
+        "basket",
+        "micro_fund"
+      ],
+      "description": "Type of investment target"
     },
     "review_period": {
       "type": "string",
@@ -63,6 +93,139 @@
         "risk_within_limit": { "type": "boolean" },
         "notes": { "type": "string" }
       }
+    },
+    "micro_fund": {
+      "type": "object",
+      "description": "Micro fund definition. Required when proposal_type is micro_fund_*.",
+      "required": [
+        "micro_fund_id",
+        "name",
+        "theme",
+        "thesis",
+        "target_total_weight",
+        "max_total_weight",
+        "review_frequency",
+        "rebalance_frequency",
+        "holdings",
+        "risks",
+        "counterarguments",
+        "thesis_break_conditions",
+        "human_approval_required",
+        "execution_allowed"
+      ],
+      "properties": {
+        "micro_fund_id": {
+          "type": "string",
+          "description": "Unique identifier for the micro fund"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable name of the micro fund"
+        },
+        "theme": {
+          "type": "string",
+          "description": "Investment theme or sector focus"
+        },
+        "thesis": {
+          "type": "string",
+          "description": "Core investment thesis for this micro fund"
+        },
+        "target_total_weight": {
+          "type": ["number", "null"],
+          "description": "Target weight of this micro fund in the overall portfolio (0-1)"
+        },
+        "max_total_weight": {
+          "type": ["number", "null"],
+          "description": "Maximum allowed weight of this micro fund in the overall portfolio (0-1)"
+        },
+        "review_frequency": {
+          "type": "string",
+          "description": "How often this micro fund is reviewed (e.g. monthly, quarterly)"
+        },
+        "rebalance_frequency": {
+          "type": "string",
+          "description": "How often internal holdings are rebalanced"
+        },
+        "holdings": {
+          "type": "array",
+          "description": "Individual holdings within this micro fund",
+          "items": {
+            "type": "object",
+            "required": [
+              "product_name",
+              "ticker_or_code",
+              "currency",
+              "sector",
+              "region",
+              "role_in_micro_fund",
+              "target_weight",
+              "max_weight",
+              "thesis",
+              "key_risks",
+              "thesis_break_condition"
+            ],
+            "properties": {
+              "product_name": { "type": "string" },
+              "ticker_or_code": { "type": "string" },
+              "currency": { "type": "string" },
+              "sector": { "type": "string" },
+              "region": { "type": "string" },
+              "role_in_micro_fund": {
+                "type": "string",
+                "description": "The role this holding plays within the micro fund (e.g. core, satellite, hedge)"
+              },
+              "target_weight": {
+                "type": ["number", "null"],
+                "description": "Target weight within the micro fund (0-1)"
+              },
+              "max_weight": {
+                "type": ["number", "null"],
+                "description": "Maximum allowed weight within the micro fund (0-1)"
+              },
+              "thesis": {
+                "type": "string",
+                "description": "Investment thesis specific to this holding"
+              },
+              "key_risks": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Key risks for this holding"
+              },
+              "thesis_break_condition": {
+                "type": "string",
+                "description": "Condition under which the thesis for this holding is considered broken"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Risks at the micro fund level"
+        },
+        "counterarguments": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Arguments against this micro fund (devils-advocate review)"
+        },
+        "thesis_break_conditions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Conditions under which the overall micro fund thesis is considered broken"
+        },
+        "human_approval_required": {
+          "type": "boolean",
+          "const": true,
+          "description": "Always true: human approval is required before any action"
+        },
+        "execution_allowed": {
+          "type": "boolean",
+          "const": false,
+          "description": "Always false: automated execution is prohibited"
+        }
+      },
+      "additionalProperties": false
     },
     "human_decision": {
       "type": "object",

@@ -10,6 +10,8 @@ ROOT = Path(__file__).parents[1]
 REQUIRED_DIRS = [
     ".claude/agents",
     ".claude/skills",
+    ".claude/skills/micro-fund-design",
+    ".claude/skills/micro-fund-risk-gate",
     ".codex/agents",
     "config/pending",
     "templates",
@@ -28,6 +30,7 @@ REQUIRED_DIRS = [
     "reports/proposals",
     "reports/decisions",
     "src/investment_os",
+    "src/investment_os/micro_funds",
     "tests",
     "scripts",
     ".github/workflows",
@@ -44,6 +47,13 @@ REQUIRED_TEMPLATES = [
     "templates/cash.template.csv",
     "templates/nisa_usage.template.csv",
     "templates/watchlist.template.csv",
+    "templates/micro_funds.template.csv",
+    "templates/micro_fund_holdings.template.csv",
+    "templates/single_stock_watchlist.template.csv",
+]
+
+REQUIRED_CONFIGS = [
+    "config/micro_fund_policy.example.yaml",
 ]
 
 
@@ -79,6 +89,10 @@ def main() -> int:
     print("\n[3] CSV templates")
     for t in REQUIRED_TEMPLATES:
         ok &= check((ROOT / t).is_file(), t)
+
+    print("\n[4] Config files")
+    for c in REQUIRED_CONFIGS:
+        ok &= check((ROOT / c).is_file(), c)
 
     print()
     if ok:
